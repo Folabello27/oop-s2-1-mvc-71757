@@ -1,0 +1,48 @@
+@model IReadOnlyList<oop_s2_1_mvc_71757.Models.Member>
+
+@{
+    ViewData["Title"] = "Members";
+}
+
+<h1>Members</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add Member</a>
+</p>
+
+@{
+    var currentSort = (ViewData["Sort"] as string) ?? "name";
+    var currentOrder = (ViewData["Order"] as string) ?? "asc";
+    string NextOrder(string column) => currentSort == column && currentOrder == "asc" ? "desc" : "asc";
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Index" asp-route-sort="name" asp-route-order="@NextOrder("name")">Name</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sort="email" asp-route-order="@NextOrder("email")">Email</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sort="phone" asp-route-order="@NextOrder("phone")">Phone</a>
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var member in Model)
+    {
+        <tr>
+            <td>@member.FullName</td>
+            <td>@member.Email</td>
+            <td>@member.Phone</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@member.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@member.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,78 @@
+@model IReadOnlyList<oop_s2_1_mvc_71757.Models.Loan>
+
+@{
+    ViewData["Title"] = "Loans";
+}
+
+<h1>Loans</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Create Loan</a>
+</p>
+
+@{
+    var currentSort = (ViewData["Sort"] as string) ?? "loanDate";
+    var currentOrder = (ViewData["Order"] as string) ?? "desc";
+    string NextOrder(string column) => currentSort == column && currentOrder == "asc" ? "desc" : "asc";
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Index" asp-route-sort="book" asp-route-order="@NextOrder("book")">Book</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sort="member" asp-route-order="@NextOrder("member")">Member</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sort="loanDate" asp-route-order="@NextOrder("loanDate")">Loan Date</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-sort="dueDate" asp-route-order="@NextOrder("dueDate")">Due Date</a>
+        </th>
+        <th>Returned</th>
+        <th>
+            <a asp-action="Index" asp-route-sort="status" asp-route-order="@NextOrder("status")">Status</a>
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var loan in Model)
+    {
+        var isOverdue = loan.ReturnedDate == null && loan.DueDate.Date < DateTime.Today.Date;
+        <tr>
+            <td>@loan.Book?.Title</td>
+            <td>@loan.Member?.FullName</td>
+            <td>@loan.LoanDate.ToShortDateString()</td>
+            <td>@loan.DueDate.ToShortDateString()</td>
+            <td>@(loan.ReturnedDate?.ToShortDateString() ?? "-")</td>
+            <td>
+                @if (loan.ReturnedDate != null)
+                {
+                    <span class="badge bg-success">Returned</span>
+                }
+                else if (isOverdue)
+                {
+                    <span class="badge bg-danger">Overdue</span>
+                }
+                else
+                {
+                    <span class="badge bg-warning text-dark">Active</span>
+                }
+            </td>
+            <td class="text-end">
+                @if (loan.ReturnedDate == null)
+                {
+                    <form asp-action="MarkReturned" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@loan.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-success">Mark Returned</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

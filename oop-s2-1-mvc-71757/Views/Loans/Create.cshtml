@@ -1,0 +1,36 @@
+@model oop_s2_1_mvc_71757.ViewModels.LoanCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Loan";
+}
+
+<h1>Create Loan</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="MemberId" class="form-label"></label>
+        <select asp-for="MemberId" asp-items="Model.Members" class="form-select"></select>
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BookId" class="form-label"></label>
+        <select asp-for="BookId" asp-items="Model.Books" class="form-select"></select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LoanDate" class="form-label"></label>
+        <input asp-for="LoanDate" class="form-control" type="date" />
+        <span asp-validation-for="LoanDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DueDate" class="form-label"></label>
+        <input asp-for="DueDate" class="form-control" type="date" />
+        <span asp-validation-for="DueDate" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,68 @@
+@model oop_s2_1_mvc_71757.ViewModels.AdminUsersViewModel
+
+@{
+    ViewData["Title"] = "User Roles";
+}
+
+<h1>User Roles</h1>
+
+<p>
+    <a asp-action="Roles" class="btn btn-outline-secondary">Manage Roles</a>
+</p>
+
+@{
+    var currentSort = (ViewData["Sort"] as string) ?? "email";
+    var currentOrder = (ViewData["Order"] as string) ?? "asc";
+    string NextOrder(string column) => currentSort == column && currentOrder == "asc" ? "desc" : "asc";
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Users" asp-route-sort="email" asp-route-order="@NextOrder("email")">User</a>
+        </th>
+        <th>Roles</th>
+        <th>Add Role</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model.Users)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>
+                @if (user.Roles.Count == 0)
+                {
+                    <span class="text-muted">None</span>
+                }
+                else
+                {
+                    @foreach (var role in user.Roles)
+                    {
+                        <form asp-action="RemoveUserRole" asp-controller="Admin" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="userId" value="@user.UserId" />
+                            <input type="hidden" name="roleName" value="@role" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger me-1">@role ✕</button>
+                        </form>
+                    }
+                }
+            </td>
+            <td>
+                <form asp-action="AddUserRole" asp-controller="Admin" method="post" class="d-flex gap-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="userId" value="@user.UserId" />
+                    <select name="roleName" class="form-select form-select-sm">
+                        @foreach (var role in Model.AllRoles)
+                        {
+                            <option value="@role">@role</option>
+                        }
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Add</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+@model oop_s2_1_mvc_71757.Models.Member
+
+@{
+    ViewData["Title"] = "Delete Member";
+}
+
+<h1>Delete Member</h1>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.FullName</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Community Library Desk</h1>
+    <p class="lead">Track books, members, and loans in one place.</p>
+    <div class="d-flex justify-content-center gap-2">
+        <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Browse Books</a>
+        <a class="btn btn-outline-secondary" asp-controller="Loans" asp-action="Index">View Loans</a>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+@using Microsoft.AspNetCore.Identity
+@model IReadOnlyList<IdentityRole>
+
+@{
+    ViewData["Title"] = "Role Management";
+}
+
+<h1>Role Management</h1>
+
+<p>
+    <a asp-action="Users" class="btn btn-outline-secondary">Manage Users</a>
+</p>
+
+<form asp-action="CreateRole" asp-controller="Admin" method="post" class="mb-3">
+    @Html.AntiForgeryToken()
+    <div class="input-group">
+        <input type="text" name="roleName" class="form-control" placeholder="New role name" />
+        <button type="submit" class="btn btn-primary">Create</button>
+    </div>
+    <div class="text-danger">
+        @Html.ValidationSummary()
+    </div>
+</form>
+
+@{
+    var currentSort = (ViewData["Sort"] as string) ?? "name";
+    var currentOrder = (ViewData["Order"] as string) ?? "asc";
+    string NextOrder(string column) => currentSort == column && currentOrder == "asc" ? "desc" : "asc";
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Roles" asp-route-sort="name" asp-route-order="@NextOrder("name")">Role Name</a>
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var role in Model)
+    {
+        <tr>
+            <td>@role.Name</td>
+            <td class="text-end">
+                <form asp-action="DeleteRole" asp-controller="Admin" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@role.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

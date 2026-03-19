@@ -1,0 +1,86 @@
+@model oop_s2_1_mvc_71757.ViewModels.BookIndexViewModel
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h1>Books</h1>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">Add Book</a>
+</p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search by title or author" />
+    </div>
+    <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="All" selected="@(string.IsNullOrWhiteSpace(Model.Category) || Model.Category == "All" ? "selected" : null)">All Categories</option>
+            @foreach (var cat in Model.Categories)
+            {
+                <option value="@cat" selected="@(cat == Model.Category ? "selected" : null)">@cat</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="availability" class="form-select">
+            <option value="All" selected="@(Model.Availability == "All" ? "selected" : null)">All</option>
+            <option value="Available" selected="@(Model.Availability == "Available" ? "selected" : null)">Available</option>
+            <option value="OnLoan" selected="@(Model.Availability == "OnLoan" ? "selected" : null)">On loan</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+    </div>
+</form>
+
+@{
+    var currentSort = (ViewData["Sort"] as string) ?? "title";
+    var currentOrder = (ViewData["Order"] as string) ?? "asc";
+    string NextOrder(string column) => currentSort == column && currentOrder == "asc" ? "desc" : "asc";
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>
+            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@Model.Category"
+               asp-route-availability="@Model.Availability" asp-route-sort="title" asp-route-order="@NextOrder("title")">Title</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@Model.Category"
+               asp-route-availability="@Model.Availability" asp-route-sort="author" asp-route-order="@NextOrder("author")">Author</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@Model.Category"
+               asp-route-availability="@Model.Availability" asp-route-sort="category" asp-route-order="@NextOrder("category")">Category</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@Model.Category"
+               asp-route-availability="@Model.Availability" asp-route-sort="isbn" asp-route-order="@NextOrder("isbn")">ISBN</a>
+        </th>
+        <th>
+            <a asp-action="Index" asp-route-search="@Model.Search" asp-route-category="@Model.Category"
+               asp-route-availability="@Model.Availability" asp-route-sort="availability" asp-route-order="@NextOrder("availability")">Available</a>
+        </th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var book in Model.Books)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@book.Category</td>
+            <td>@book.Isbn</td>
+            <td>@(book.IsAvailable ? "Yes" : "No")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@book.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
