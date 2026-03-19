@@ -16,8 +16,8 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Restore
-        run: dotnet restore
+        run: dotnet restore .\oop-s2-1-mvc-71757.sln
       - name: Build
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build .\oop-s2-1-mvc-71757.sln --configuration Release --no-restore
       - name: Test
-        run: dotnet test --configuration Release --no-build
+        run: dotnet test .\oop-s2-1-mvc-71757.sln --configuration Release --no-build
